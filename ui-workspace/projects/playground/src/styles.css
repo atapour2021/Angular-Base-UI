@@ -1,0 +1,16 @@
+@import '../../base-ui/src/lib/tokens/tokens.css';
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--ui-background);
+  color: var(--ui-text);
+  font-family: var(--ui-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}

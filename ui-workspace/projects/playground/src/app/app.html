@@ -1,0 +1,65 @@
+<div class="pg-shell">
+  <ui-navbar>
+    <div uiNavbarBrand class="pg-brand">
+      <button
+        type="button"
+        class="pg-mobile-toggle"
+        aria-label="Toggle component menu"
+        (click)="mobileMenuOpen.set(!mobileMenuOpen())"
+      >
+        ☰
+      </button>
+      <strong>@angular-base-ui/core</strong>
+    </div>
+
+    <div uiNavbarActions class="pg-theme-actions">
+      <ui-button size="sm" variant="outline" (click)="themeService.toggleTheme()">
+        {{ themeService.isDark() ? 'Light Mode' : 'Dark Mode' }}
+      </ui-button>
+      <ui-button size="sm" variant="ghost" (click)="themeService.setTheme('violet')">
+        Custom Violet
+      </ui-button>
+    </div>
+  </ui-navbar>
+
+  <div class="pg-body">
+    <div class="pg-sidebar-wrap" [class.pg-sidebar-open]="mobileMenuOpen()">
+      <ui-sidebar width="260px">
+        <div class="pg-sidebar-search">
+          <ui-input
+            type="search"
+            size="sm"
+            [(value)]="sidebarFilter"
+            placeholder="Filter components..."
+            ariaLabel="Filter components"
+          />
+        </div>
+        <nav class="pg-nav" aria-label="Component categories">
+          @for (cat of categories; track cat) {
+            @if (itemsForCategory(cat).length > 0) {
+              <div class="pg-nav-group">
+                <div class="pg-nav-cat">{{ cat }}</div>
+                @for (item of itemsForCategory(cat); track item.id) {
+                  <a
+                    class="pg-nav-link"
+                    [routerLink]="['/components', item.id]"
+                    routerLinkActive="pg-nav-active"
+                    (click)="mobileMenuOpen.set(false)"
+                  >
+                    {{ item.name }}
+                  </a>
+                }
+              </div>
+            }
+          }
+        </nav>
+      </ui-sidebar>
+    </div>
+
+    <main class="pg-main">
+      <router-outlet />
+    </main>
+  </div>
+
+  <ui-toast-container />
+</div>

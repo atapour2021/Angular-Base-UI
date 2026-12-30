@@ -1,0 +1,26 @@
+{
+  "name": "@angular-base-ui/core",
+  "version": "1.0.0",
+  "description": "Production-ready, dependency-free Angular 22 Base UI Component Library with CSS design tokens, signals, and WCAG 2.2 AA accessibility.",
+  "keywords": [
+    "angular",
+    "angular-22",
+    "ui-library",
+    "design-system",
+    "components",
+    "signals",
+    "accessible",
+    "wcag"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts",
+    "./tokens.css": "./tokens.css"
+  }
+}
